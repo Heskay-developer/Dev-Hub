@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevHub — Developer Resource Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span>Dev<strong>Hub</strong></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#articles" class="nav-link">Articles</a></li>
+        <li><a href="#jobs" class="nav-link">Jobs</a></li>
+        <li><a href="#blog" class="nav-link">Blog</a></li>
+        <li><a href="#bookmarks" class="nav-link">Bookmarks</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon sun">☀</span>
+          <span class="theme-icon moon">☽</span>
+        </button>
+        <button class="nav-cta">Get Started</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+      <div class="hero-blob blob-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        Live · Dev.to API Powered
+      </div>
+
+      <h1 class="hero-title reveal">
+        Your <span class="highlight">Developer</span><br/>
+        Command Center
+      </h1>
+
+      <p class="hero-sub reveal">
+        Discover trending articles, search 10,000+ tech jobs, save bookmarks,<br class="br-desk"/>
+        and read curated dev insights — all in one beautifully focused workspace.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#articles" class="btn-primary">
+          Browse Articles
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#jobs" class="btn-outline">Search Jobs</a>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <strong id="countArticles">0</strong>
+          <span>Articles fetched</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>10K+</strong>
+          <span>Job listings</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>Free</strong>
+          <span>No account needed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="floating-card card-a">
+        <div class="fc-icon">📄</div>
+        <div>
+          <p class="fc-label">Trending</p>
+          <p class="fc-value">React Server Components</p>
+        </div>
+      </div>
+      <div class="floating-card card-b">
+        <div class="fc-icon">💼</div>
+        <div>
+          <p class="fc-label">New job</p>
+          <p class="fc-value">Senior Frontend @ Stripe</p>
+        </div>
+      </div>
+      <div class="floating-card card-c">
+        <div class="fc-icon">🔖</div>
+        <div>
+          <p class="fc-label">Saved</p>
+          <p class="fc-value">TypeScript Deep Dive</p>
+        </div>
+      </div>
+      <div class="hero-device">
+        <div class="device-topbar">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="device-screen">
+          <div class="ds-line ds-title"></div>
+          <div class="ds-line ds-sub"></div>
+          <div class="ds-line ds-sub short"></div>
+          <div class="ds-tags">
+            <span class="ds-tag">JavaScript</span>
+            <span class="ds-tag">React</span>
+            <span class="ds-tag">CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ARTICLES ═══════════════════════════════ -->
+  <section class="section articles-section" id="articles">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Dev.to API</div>
+        <h2 class="section-title">Trending Articles</h2>
+        <p class="section-sub">Browse the latest developer-focused posts. Search by tag to narrow results.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <div class="search-bar">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="m13 13 2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="queryInput" type="text" placeholder="Search tag: javascript, react, python…"/>
+          <button id="searchButton" class="btn-primary compact">Search</button>
+        </div>
+        <button id="refreshButton" class="btn-outline compact">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M13 7.5A5.5 5.5 0 1 1 7.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 2 10 4.5 7.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Refresh
+        </button>
+      </div>
+
+      <div id="articlesContainer" class="articles-grid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ JOBS ═══════════════════════════════ -->
+  <section class="section jobs-section" id="jobs">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">RemoteOK API</div>
+        <h2 class="section-title">Find Your Next Role</h2>
+        <p class="section-sub">Search thousands of remote-friendly tech positions worldwide.</p>
+      </div>
+
+      <div class="jobs-search-wrap">
+        <div class="search-bar">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="m13 13 2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="jobInput" type="text" placeholder="Role or skill: frontend, python, devops…"/>
+          <button id="jobSearchBtn" class="btn-primary compact">Find Jobs</button>
+        </div>
+      </div>
+
+      <div id="jobsContainer" class="jobs-grid">
+        <div class="empty-state">
+          <div class="empty-icon">💼</div>
+          <p>Enter a role or skill above to search jobs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ BLOG ═══════════════════════════════ -->
+  <section class="section blog-section" id="blog">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Curated Reads</div>
+        <h2 class="section-title">From the Blog</h2>
+        <p class="section-sub">Handpicked insights, tutorials, and deep dives for modern developers.</p>
+      </div>
+
+      <div class="blog-featured">
+        <article class="blog-featured-card">
+          <div class="blog-featured-img">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop" alt="Micro-Frontend Architecture" />
+          </div>
+          <div class="blog-featured-body">
+            <div class="blog-tags">
+              <span class="blog-tag">Architecture</span>
+              <span class="blog-tag">Advanced</span>
+            </div>
+            <h3>The Complete Guide to Micro-Frontend Architecture in 2025</h3>
+            <p>Explore how leading engineering teams decompose monolithic front-ends into independently deployable units — with patterns, pitfalls, and production examples.</p>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">AK</div>
+                <div>
+                  <strong>Ama Kojo</strong>
+                  <span>May 14, 2025 · 12 min read</span>
+                </div>
+              </div>
+              <a href="#" class="btn-outline compact">Read Post →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="TypeScript" /></div>
+          <div class="blog-card-body">
+            <div class="blog-tags">
+              <span class="blog-tag blue">TypeScript</span>
+            </div>
+            <h4>TypeScript 5.5: What's Actually Useful for Day-to-Day Dev</h4>
+            <p>Breaking down the new inferred type predicates, isolated declarations, and the regex syntax checking that'll save you hours.</p>
+            <div class="blog-card-meta">
+              <div class="author-avatar sm">TN</div>
+              <span>Tunde Nwosu · 8 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-img accent"><img src="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?auto=format&fit=crop&w=400&q=80" alt="React Renders" /></div>
+          <div class="blog-card-body">
+            <div class="blog-tags">
+              <span class="blog-tag gold">Performance</span>
+            </div>
+            <h4>React Re-renders: A Definitive Visual Guide</h4>
+            <p>Interactive diagrams showing exactly when and why components re-render, with concrete memoization strategies that actually work.</p>
+            <div class="blog-card-meta">
+              <div class="author-avatar sm">SP</div>
+              <span>Sophia Park · 10 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-img dark"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80" alt="CSS Container Queries" /></div>
+          <div class="blog-card-body">
+            <div class="blog-tags">
+              <span class="blog-tag">CSS</span>
+            </div>
+            <h4>Container Queries Are Ready — Here's Your Migration Playbook</h4>
+            <p>A practical walkthrough replacing media-query–based layouts with container queries, including browser support notes and fallback strategies.</p>
+            <div class="blog-card-meta">
+              <div class="author-avatar sm">ER</div>
+              <span>Elena Russo · 7 min</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="blog-cta">
+        <a href="#" class="btn-primary">View All Posts →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ BOOKMARKS ═══════════════════════════════ -->
+  <section class="section bookmarks-section" id="bookmarks">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Local Storage</div>
+        <h2 class="section-title">Your Bookmarks</h2>
+        <p class="section-sub">Articles you've saved for later. Stored privately in your browser.</p>
+      </div>
+      <div id="bookmarksContainer" class="bookmarks-grid">
+        <div class="empty-state">
+          <div class="empty-icon">🔖</div>
+          <p>No bookmarks yet. Hit "Save" on any article above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ NEWSLETTER ═══════════════════════════════ -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="newsletter-body">
+          <h2>Stay in the loop</h2>
+          <p>Weekly digest of the best dev articles, job picks, and tutorials — curated by engineers, for engineers.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com"/>
+            <button class="btn-primary">Subscribe</button>
+          </div>
+        </div>
+        <div class="newsletter-art">
+          <div class="nl-circle c1"></div>
+          <div class="nl-circle c2"></div>
+          <div class="nl-circle c3"></div>
+          <span class="nl-emoji">✉️</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">⬡</span>
+            <span>Dev<strong>Hub</strong></span>
+          </a>
+          <p>A beautifully focused workspace for modern developers. Free, open, and always improving.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.203 22 16.447 22 12.021 22 6.484 17.523 2 12 2z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="#articles">Articles</a>
+          <a href="#jobs">Jobs</a>
+          <a href="#blog">Blog</a>
+          <a href="#bookmarks">Bookmarks</a>
+        </div>
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <a href="https://dev.to" target="_blank" rel="noreferrer">Dev.to</a>
+          <a href="https://remoteok.com" target="_blank" rel="noreferrer">RemoteOK</a>
+          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://stackoverflow.com" target="_blank" rel="noreferrer">Stack Overflow</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="#">hello@devhub.dev</a>
+          <a href="#">Submit a Post</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 DevHub. Built for developers, by developers.</p>
+        <p>Data via Dev.to & RemoteOK APIs.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
